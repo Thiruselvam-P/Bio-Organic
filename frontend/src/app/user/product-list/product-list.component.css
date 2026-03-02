@@ -1,0 +1,69 @@
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.85rem;
+}
+
+.product-rating .bi-star-fill {
+    color: #f97316;
+    /* Amazon-style Orange */
+}
+
+.product-rating .bi-star {
+    color: #ccc;
+}
+
+.rating-count {
+    font-size: 0.85rem;
+    color: #007185;
+    /* Professional blue link color for reviews */
+}
+
+.price-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-price {
+    display: flex;
+    align-items: flex-start;
+    color: #1a1a1a;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.current-price .symbol {
+    font-size: 0.85rem;
+    margin-right: 1px;
+    margin-top: 4px;
+}
+
+.current-price .amount {
+    font-size: 1.7rem;
+    letter-spacing: -1px;
+}
+
+.current-price .cents {
+    font-size: 0.85rem;
+    margin-left: 1px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.original-price {
+    font-size: 0.85rem;
+    color: #565959;
+    text-decoration: line-through;
+    margin-top: 1px;
+}
+
+.product-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #ddd !important;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}

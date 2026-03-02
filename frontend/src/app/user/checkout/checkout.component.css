@@ -1,0 +1,154 @@
+.checkout-container {
+    background: #fdfdfd;
+    min-height: 100vh;
+}
+
+.checkout-header {
+    background: white;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    background: white;
+}
+
+.checkout-card-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.checkout-card-body {
+    padding: 1.5rem;
+}
+
+/* Amazon Style Colors */
+.text-amazon-blue {
+    color: #007185;
+}
+
+.text-amazon-orange {
+    color: #c45500;
+}
+
+.btn-amazon-yellow {
+    background: #ffd814;
+    border: 1px solid #fcd200;
+    color: #0f1111;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-amazon-yellow:hover {
+    background: #f7ca00;
+}
+
+.btn-amazon-yellow:disabled {
+    background: #f7f8f8;
+    border-color: #d5d9d9;
+    color: #888;
+}
+
+/* Payment Method Styles */
+.payment-option {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payment-option:hover {
+    background: #fcfcfc;
+}
+
+.payment-option.active {
+    border-color: #007185;
+    background: #f0faff;
+}
+
+.amazon-pay-balance {
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+/* Address Box */
+.address-box {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.change-link {
+    font-size: 0.8rem;
+    color: #007185;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.change-link:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+/* Right Sidebar Sidebar */
+.order-summary-sidebar {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #b12704;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.section-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+}
+
+.card-logo {
+    height: 20px;
+    margin-right: 5px;
+    opacity: 0.8;
+}
+
+.form-check-input:checked {
+    background-color: #007185;
+    border-color: #007185;
+}
+
+.badge-delivery {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    background: #f0faff;
+    color: #007185;
+    border: 1px solid #007185;
+}

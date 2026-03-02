@@ -1,0 +1,263 @@
+<div class="checkout-container">
+    <!-- Simplified Checkout Header -->
+    <header class="checkout-header shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="fw-bold mb-0 text-success"><i class="bi bi-shield-check me-2"></i>Secure Checkout</h4>
+            <div class="text-muted small"><i class="bi bi-lock-fill me-1"></i>100% Secure Payment</div>
+        </div>
+    </header>
+
+    <div class="container pb-5">
+        <div class="row g-4">
+            <!-- Left Side: Checkout Steps -->
+            <div class="col-lg-8">
+
+                <!-- 1. Delivery Address (Step 1 Selection or Step 2 Summary) -->
+                <div class="checkout-card shadow-sm">
+                    <div class="checkout-card-body d-flex justify-content-between align-items-start"
+                        *ngIf="checkoutStep === 2">
+                        <div class="address-box">
+                            <h6 class="fw-bold mb-1">Delivering to {{userName}}</h6>
+                            <p class="mb-0 text-muted small">{{shippingAddress}}</p>
+                            <a class="change-link small" (click)="goToStep(1)">Add delivery instructions</a>
+                        </div>
+                        <a class="change-link fw-bold" (click)="goToStep(1)">Change</a>
+                    </div>
+
+                    <div class="checkout-card-body d-flex justify-content-between align-items-start"
+                        *ngIf="checkoutStep === 1">
+                        <div class="address-box">
+                            <h6 class="fw-bold mb-2">Delivering to {{userName}}</h6>
+                            <p class="mb-1 text-muted">{{shippingAddress}}</p>
+                            <a class="change-link" (click)="toggleAddressEditor()">Add delivery instructions</a>
+                        </div>
+                        <a class="change-link fw-bold" (click)="toggleAddressEditor()">Change</a>
+                    </div>
+
+                    <div *ngIf="showAddressEditor && checkoutStep === 1" class="p-4 border-top">
+                        <textarea class="form-control rounded-3" rows="3" [(ngModel)]="shippingAddress"
+                            placeholder="Update your address..."></textarea>
+                        <button class="btn btn-amazon-yellow mt-3 btn-sm" (click)="toggleAddressEditor()">Save
+                            Address</button>
+                    </div>
+                </div>
+
+                <!-- 2. Payment Method (Step 1 Selection or Step 2 Summary) -->
+                <div class="checkout-card shadow-sm">
+                    <div class="checkout-card-header bg-white d-flex justify-content-between align-items-center"
+                        *ngIf="checkoutStep === 2">
+                        <h6 class="fw-bold mb-0">Pay on delivery ({{selectedPaymentMethod === 'cod' ? 'Cash/Card' :
+                            'Selected'}})</h6>
+                        <a class="change-link fw-bold" (click)="goToStep(1)">Change</a>
+                    </div>
+                    <div class="checkout-card-body pb-2" *ngIf="checkoutStep === 2">
+                        <a class="change-link small" (click)="goToStep(1)">Use a gift card, voucher or promo code</a>
+                    </div>
+
+                    <div class="checkout-card-header bg-white" *ngIf="checkoutStep === 1">
+                        <h5 class="fw-bold mb-0">Payment method</h5>
+                    </div>
+                    <div class="checkout-card-body" *ngIf="checkoutStep === 1">
+                        <!-- Amazon Pay Style Balance -->
+                        <div class="amazon-pay-balance mb-4">
+                            <h6 class="fw-bold small mb-3">Your available balance</h6>
+                            <div class="form-check d-flex align-items-center mb-2">
+                                <input class="form-check-input me-3" type="radio" name="payment" id="payBalance"
+                                    disabled>
+                                <label class="form-check-label" for="payBalance">
+                                    <span class="fw-bold">MJ Fresh Pay Balance</span> <span class="text-muted">₹0.00
+                                        Unavailable</span>
+                                </label>
+                            </div>
+                            <div class="ms-4 small">
+                                <i class="bi bi-info-circle-fill text-info me-1"></i>
+                                <span class="text-muted">Insufficient balance. Add money & get rewarded</span>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold small mb-3">Another payment method</h6>
+
+                        <div class="payment-option" [class.active]="selectedPaymentMethod === 'card'"
+                            (click)="setPaymentMethod('card')">
+                            <div class="form-check d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="payment" id="card"
+                                    [checked]="selectedPaymentMethod === 'card'">
+                                <label class="form-check-label w-100" for="card">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold">Credit or debit card</span>
+                                        <div class="d-flex gap-1">
+                                            <i class="bi bi-credit-card text-amazon-blue"></i>
+                                            <small class="text-amazon-blue">VISA | MC | AMEX</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="payment-option" [class.active]="selectedPaymentMethod === 'cod'"
+                            (click)="setPaymentMethod('cod')">
+                            <div class="form-check d-flex align-items-center">
+                                <input class="form-check-input me-3" type="radio" name="payment" id="cod"
+                                    [checked]="selectedPaymentMethod === 'cod'">
+                                <label class="form-check-label fw-bold" for="cod">Cash on Delivery / Pay on
+                                    Delivery</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-amazon-yellow px-4 mt-2 shadow-sm" [disabled]="!selectedPaymentMethod"
+                            (click)="nextStep()">
+                            Use this payment method
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Review items and shipping -->
+                <div class="checkout-card shadow-sm border-0">
+                    <div class="checkout-card-header bg-white" *ngIf="checkoutStep === 2">
+                        <h5 class="fw-bold mb-0">Arriving {{deliverySpeed === 'fast' ? (tomorrowDate | date:'d MMM
+                            yyyy') : (deliveryDate | date:'d MMM yyyy')}}</h5>
+                    </div>
+                    <div class="checkout-card-header bg-white" *ngIf="checkoutStep === 1">
+                        <h5 class="fw-bold mb-0">Review items and shipping</h5>
+                    </div>
+                    <div class="checkout-card-body">
+                        <div *ngIf="product" class="d-flex align-items-start gap-4 flex-wrap flex-md-nowrap">
+                            <div class="text-center">
+                                <img [src]="'http://localhost:3000/uploads/' + product.imageUrl"
+                                    class="rounded-3 shadow-sm border mb-2"
+                                    style="width: 120px; height: 120px; object-fit: cover;">
+                                <div class="btn-group btn-group-sm w-100 border rounded-3 overflow-hidden shadow-xs">
+                                    <button class="btn btn-light" (click)="quantity = quantity > 1 ? quantity - 1 : 1">
+                                        - </button>
+                                    <button class="btn btn-white fw-bold disabled opacity-100">{{quantity}}</button>
+                                    <button class="btn btn-light" (click)="quantity = quantity + 1">+</button>
+                                </div>
+                                <a class="change-link small d-block mt-2">Add gift options</a>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <h6 class="fw-bold mb-1 fs-5 text-dark">{{product.productName}}</h6>
+                                <p class="text-muted small mb-2 text-truncate-2" style="width: 100%; max-width: 400px;">
+                                    {{product.description}}</p>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="text-amazon-orange fw-bold fs-5">₹{{product.price}}</span>
+                                    <span class="badge bg-danger rounded-1 small">41% off</span>
+                                    <span class="badge bg-light text-dark border small shadow-sm">Limited time
+                                        deal</span>
+                                </div>
+                                <div class="small mb-1">Ships from Amazon <span
+                                        class="badge bg-dark rounded-1">Fulfilled</span></div>
+                                <div class="small text-muted mb-3">Sold by <span class="text-amazon-blue">MJ
+                                        Fresh®</span></div>
+
+                                <div class="d-flex flex-column gap-2" *ngIf="checkoutStep === 2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="speed" id="std"
+                                            value="standard" [(ngModel)]="deliverySpeed" checked>
+                                        <label class="form-check-label fw-bold small" for="std">
+                                            {{deliveryDate | date:'EEEE, d MMM'}}
+                                            <div class="text-success fw-normal">FREE Delivery</div>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="speed" id="fast" value="fast"
+                                            [(ngModel)]="deliverySpeed">
+                                        <label class="form-check-label fw-bold small" for="fast">
+                                            Tomorrow, {{tomorrowDate | date:'d MMM'}}
+                                            <div class="text-muted fw-normal">₹79.00 One-Day Delivery</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Place Order Area (Step 2 Only) -->
+                <div class="checkout-card shadow-sm p-4 d-flex align-items-center gap-4" *ngIf="checkoutStep === 2">
+                    <button class="btn btn-amazon-yellow btn-lg px-5 fw-bold shadow-sm rounded-pill"
+                        (click)="placeOrder()" [disabled]="placing">
+                        Place your order
+                    </button>
+                    <div>
+                        <h5 class="fw-bold text-amazon-orange mb-0">Order Total: ₹{{getTotal()}}</h5>
+                        <p class="text-muted small mb-0 mt-1">By placing your order, you agree to Amazon's <a
+                                class="text-amazon-blue">privacy notice</a> and <a class="text-amazon-blue">conditions
+                                of use</a>.</p>
+                    </div>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="mt-4 p-4 border-top small text-muted">
+                    <p class="mb-2">Need help? Check our <a routerLink="/contact" class="text-amazon-blue">help
+                            pages</a> or <a routerLink="/contact" class="text-amazon-blue">contact us 24x7</a></p>
+                    <p class="mb-0">When your order is placed, we'll send you an e-mail message acknowledging receipt of
+                        your order. If you choose to pay using an electronic payment method, your contract to purchase
+                        an item will not be complete until we receive your electronic payment and dispatch your item.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar: Order Summary -->
+            <div class="col-lg-4">
+                <div class="order-summary-sidebar shadow-sm">
+                    <button class="btn btn-amazon-yellow w-100 py-2 fw-bold mb-1 shadow-sm rounded-pill"
+                        *ngIf="checkoutStep === 1" [disabled]="!shippingAddress || !selectedPaymentMethod"
+                        (click)="nextStep()">
+                        Use this payment method
+                    </button>
+                    <button class="btn btn-amazon-yellow w-100 py-2 fw-bold mb-1 shadow-sm rounded-pill"
+                        *ngIf="checkoutStep === 2" [disabled]="placing" (click)="placeOrder()">
+                        Place your order
+                    </button>
+
+                    <p class="text-center x-small text-muted mb-3" style="font-size: 0.72rem;">By placing your order,
+                        you agree to Amazon's <a href="#" class="text-amazon-blue">privacy notice</a> and <a href="#"
+                            class="text-amazon-blue">conditions of use</a>.</p>
+
+                    <div class="border-top pt-3">
+                        <h6 class="fw-bold mb-3 small">Order Summary</h6>
+                        <div class="summary-row">
+                            <span>Items:</span>
+                            <span>₹{{(product?.price || 0) * quantity}}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery:</span>
+                            <span [class.text-success]="getShippingFee() === 0">₹{{getShippingFee()}}.00</span>
+                        </div>
+                        <div class="summary-row" *ngIf="selectedPaymentMethod === 'cod'">
+                            <span>Cash/Pay on Delivery fee:</span>
+                            <span>₹14.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total:</span>
+                            <span>₹{{getTotal()}}</span>
+                        </div>
+                        <div class="summary-row text-success fw-bold" *ngIf="getShippingFee() === 0">
+                            <span>FREE Delivery Promotion:</span>
+                            <span>-₹{{deliverySpeed === 'fast' ? '79.00' : '40.00'}}</span>
+                        </div>
+
+                        <div class="total-row">
+                            <span>Order Total:</span>
+                            <span>₹{{getTotal()}}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-3 rounded-bottom border-top mt-3" style="margin: 0 -1.5rem -1.5rem -1.5rem;">
+                        <a href="#" class="text-amazon-blue small d-block mb-1">How are delivery costs calculated?</a>
+                        <small class="text-muted">MJ Fresh Currency Converter is disabled for this order.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-3 mt-5">
+        <div class="text-center text-white small">
+            <a href="#" class="text-decoration-none text-white opacity-75">Back to top</a>
+        </div>
+    </footer>
+</div>

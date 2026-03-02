@@ -1,0 +1,309 @@
+﻿[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+Application bundle generation failed. [3.528 seconds]
+
+node.exe : [1m[31m[31mX 
+[41;31m[[41;97mERROR[41;31
+m][0m [1mTS-996008: 
+Component AppComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+At C:\Program 
+Files\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE $NPX_CLI_JS 
+$args
++   ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo          
+    : NotSpecified: ([1m  
+  [31m[31mX...r-compiler   
+ ][0m:String) [], Remot    
+eException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+
+    
+src/app/app.module.ts:27:8:
+[37m      27 Ôöé         
+[32mAppComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+NavbarComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:28:8:
+[37m      28 Ôöé         
+[32mNavbarComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+FooterComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:29:8:
+[37m      29 Ôöé         
+[32mFooterComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+LoginComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:30:8:
+[37m      30 Ôöé         
+[32mLoginComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+RegisterComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:31:8:
+[37m      31 Ôöé         
+[32mRegisterComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+HomeComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:32:8:
+[37m      32 Ôöé         
+[32mHomeComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ProductListComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:33:8:
+[37m      33 Ôöé         [
+32mProductListComponent[37m
+,
+         ÔòÁ         [32m~~
+~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ProductDetailsComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:34:8:
+[37m      34 Ôöé         [
+32mProductDetailsComponent[
+37m,
+         ÔòÁ         [32m~~
+~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+MyOrdersComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:35:8:
+[37m      35 Ôöé         
+[32mMyOrdersComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ServicesComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:36:8:
+[37m      36 Ôöé         
+[32mServicesComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ContactComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:37:8:
+[37m      37 Ôöé         
+[32mContactComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+AdminDashboardComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:38:8:
+[37m      38 Ôöé         [
+32mAdminDashboardComponent[
+37m,
+         ÔòÁ         [32m~~
+~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ManageProductsComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:39:8:
+[37m      39 Ôöé         [
+32mManageProductsComponent[
+37m,
+         ÔòÁ         [32m~~
+~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+AddProductComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:40:8:
+[37m      40 Ôöé         [
+32mAddProductComponent[37m,
+         ÔòÁ         
+[32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERRO
+R[41;31m][0m 
+[1mTS-996008: Component 
+ManageOrdersComponent is 
+standalone, and cannot be 
+declared in an NgModule. 
+Did you mean to import it 
+instead?[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    
+src/app/app.module.ts:41:8:
+[37m      41 Ôöé         [
+32mManageOrdersComponent[37
+m
+         ÔòÁ         [32m~~
+~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
