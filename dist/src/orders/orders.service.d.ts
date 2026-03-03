@@ -14,4 +14,17 @@ export declare class OrdersService {
         totalOrders: number;
         totalRevenue: number;
     }>;
+    getSalesByDate(dateStr: string): Promise<{
+        date: string;
+        totalOrders: number;
+        totalRevenue: number;
+        totalProducts: number;
+        orders: {
+            id: any;
+            product: any;
+            quantity: number;
+            amount: number;
+            status: string;
+        }[];
+    }>;
 }

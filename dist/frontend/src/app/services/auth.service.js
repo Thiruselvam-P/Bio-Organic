@@ -52,6 +52,9 @@ let AuthService = class AuthService {
     isAdmin() {
         return this.currentUserValue?.role === 'ADMIN';
     }
+    getUserName() {
+        return this.currentUserValue?.name || null;
+    }
 };
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([

@@ -36,6 +36,9 @@ let OrdersController = class OrdersController {
     async getSalesSummary() {
         return this.ordersService.getSalesSummary();
     }
+    async getSalesReport(date) {
+        return this.ordersService.getSalesByDate(date);
+    }
     async updateStatus(id, updateOrderStatusDto) {
         return this.ordersService.updateStatus(id, updateOrderStatusDto);
     }
@@ -72,6 +75,14 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], OrdersController.prototype, "getSalesSummary", null);
+__decorate([
+    (0, common_1.Get)('report/:date'),
+    (0, roles_decorator_1.Roles)('ADMIN'),
+    __param(0, (0, common_1.Param)('date')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], OrdersController.prototype, "getSalesReport", null);
 __decorate([
     (0, common_1.Put)(':id/status'),
     (0, roles_decorator_1.Roles)('ADMIN'),

@@ -18,6 +18,10 @@ let AdminDashboardComponent = class AdminDashboardComponent {
     productService;
     summary;
     productCount = 0;
+    today = new Date();
+    selectedDate = new Date().toISOString().split('T')[0];
+    salesReport = null;
+    isLoadingReport = false;
     constructor(orderService, productService) {
         this.orderService = orderService;
         this.productService = productService;
@@ -25,6 +29,26 @@ let AdminDashboardComponent = class AdminDashboardComponent {
     ngOnInit() {
         this.orderService.getSalesSummary().subscribe(data => this.summary = data);
         this.productService.getProducts().subscribe(data => this.productCount = data.length);
+        this.fetchSalesReport();
+    }
+    onDateChange(event) {
+        this.selectedDate = event.target.value;
+        this.fetchSalesReport();
+    }
+    fetchSalesReport() {
+        if (!this.selectedDate)
+            return;
+        this.isLoadingReport = true;
+        this.orderService.getSalesReportByDate(this.selectedDate).subscribe({
+            next: (data) => {
+                this.salesReport = data;
+                this.isLoadingReport = false;
+            },
+            error: (err) => {
+                console.error('Error fetching sales report:', err);
+                this.isLoadingReport = false;
+            }
+        });
     }
 };
 exports.AdminDashboardComponent = AdminDashboardComponent;

@@ -13,7 +13,7 @@ let FooterComponent = class FooterComponent {
     companyLinks = [
         { label: 'Our Mission', path: '/about' },
         { label: 'About Us', path: '/about' },
-        { label: 'Bulk Enquiry', path: '/bulk' }
+        { label: 'Bulk Enquiry', path: '/contact' }
     ];
     shopLinks = [
         { label: 'Dining Essentials', path: '/products' },

@@ -23,6 +23,7 @@ const services_component_1 = require("./user/services/services.component");
 const contact_component_1 = require("./user/contact/contact.component");
 const checkout_component_1 = require("./user/checkout/checkout.component");
 const cart_component_1 = require("./user/cart/cart.component");
+const about_component_1 = require("./user/about/about.component");
 const auth_guard_1 = require("./guards/auth.guard");
 const admin_guard_1 = require("./guards/admin.guard");
 const routes = [
@@ -33,6 +34,7 @@ const routes = [
     { path: 'products', component: product_list_component_1.ProductListComponent },
     { path: 'products/:id', component: product_details_component_1.ProductDetailsComponent },
     { path: 'services', component: services_component_1.ServicesComponent },
+    { path: 'about', component: about_component_1.AboutComponent },
     { path: 'contact', component: contact_component_1.ContactComponent },
     { path: 'cart', component: cart_component_1.CartComponent },
     { path: 'my-orders', component: my_orders_component_1.MyOrdersComponent, canActivate: [auth_guard_1.AuthGuard] },
@@ -50,7 +52,10 @@ let AppRoutingModule = class AppRoutingModule {
 exports.AppRoutingModule = AppRoutingModule;
 exports.AppRoutingModule = AppRoutingModule = __decorate([
     (0, core_1.NgModule)({
-        imports: [router_1.RouterModule.forRoot(routes)],
+        imports: [router_1.RouterModule.forRoot(routes, {
+                anchorScrolling: 'enabled',
+                scrollPositionRestoration: 'enabled'
+            })],
         exports: [router_1.RouterModule]
     })
 ], AppRoutingModule);

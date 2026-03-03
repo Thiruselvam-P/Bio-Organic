@@ -15,4 +15,5 @@ export declare class AuthService {
     logout(): void;
     isLoggedIn(): boolean;
     isAdmin(): boolean;
+    getUserName(): string | null;
 }

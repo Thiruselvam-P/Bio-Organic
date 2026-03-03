@@ -14,7 +14,8 @@ const core_1 = require("@angular/core");
 const product_service_1 = require("../../services/product.service");
 let ManageProductsComponent = class ManageProductsComponent {
     productService;
-    products = [];
+    groupedProducts = [];
+    loading = true;
     constructor(productService) {
         this.productService = productService;
     }
@@ -22,7 +23,25 @@ let ManageProductsComponent = class ManageProductsComponent {
         this.loadProducts();
     }
     loadProducts() {
-        this.productService.getProducts().subscribe(data => this.products = data);
+        this.loading = true;
+        this.productService.getProducts().subscribe(data => {
+            this.groupProducts(data);
+            this.loading = false;
+        });
+    }
+    groupProducts(products) {
+        const groups = products.reduce((acc, product) => {
+            const category = product.category || 'Uncategorized';
+            if (!acc[category]) {
+                acc[category] = [];
+            }
+            acc[category].push(product);
+            return acc;
+        }, {});
+        this.groupedProducts = Object.keys(groups).map(category => ({
+            category,
+            items: groups[category]
+        })).sort((a, b) => a.category.localeCompare(b.category));
     }
     deleteProduct(id) {
         if (confirm('Are you sure you want to delete this product?')) {
