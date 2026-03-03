@@ -6,6 +6,12 @@ export declare class AdminDashboardComponent implements OnInit {
     private productService;
     summary: any;
     productCount: number;
+    today: Date;
+    selectedDate: string;
+    salesReport: any;
+    isLoadingReport: boolean;
     constructor(orderService: OrderService, productService: ProductService);
     ngOnInit(): void;
+    onDateChange(event: any): void;
+    fetchSalesReport(): void;
 }

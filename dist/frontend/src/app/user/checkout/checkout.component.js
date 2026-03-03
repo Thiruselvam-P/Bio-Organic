@@ -14,28 +14,43 @@ const core_1 = require("@angular/core");
 const router_1 = require("@angular/router");
 const product_service_1 = require("../../services/product.service");
 const order_service_1 = require("../../services/order.service");
+const auth_service_1 = require("../../services/auth.service");
 let CheckoutComponent = class CheckoutComponent {
     route;
     router;
     productService;
     orderService;
+    authService;
     product;
     quantity = 1;
     loading = true;
     placing = false;
-    shippingAddress = '';
+    userName = 'Guest User';
+    shippingAddress = 'Bonton Software Solutions Pvt Ltd, Sp Infocity, Block A, IIFL Towers, Kandanchavadi, Perungudi, CHENNAI, TAMIL NADU, 600096, India';
+    checkoutStep = 1;
+    showAddressEditor = false;
+    selectedPaymentMethod = 'cod';
+    deliverySpeed = 'standard';
     couponCode = '';
     deliveryDate;
-    constructor(route, router, productService, orderService) {
+    tomorrowDate;
+    constructor(route, router, productService, orderService, authService) {
         this.route = route;
         this.router = router;
         this.productService = productService;
         this.orderService = orderService;
+        this.authService = authService;
         const date = new Date();
         date.setDate(date.getDate() + 3);
         this.deliveryDate = date.toISOString().split('T')[0];
+        const tom = new Date();
+        tom.setDate(tom.getDate() + 1);
+        this.tomorrowDate = tom.toISOString().split('T')[0];
     }
     ngOnInit() {
+        if (this.authService.isLoggedIn()) {
+            this.userName = this.authService.getUserName() || 'Valuable Customer';
+        }
         const productId = this.route.snapshot.paramMap.get('id');
         const qty = this.route.snapshot.queryParamMap.get('qty');
         if (qty)
@@ -49,6 +64,38 @@ let CheckoutComponent = class CheckoutComponent {
                 error: () => this.router.navigate(['/products'])
             });
         }
+    }
+    nextStep() {
+        if (this.checkoutStep < 2)
+            this.checkoutStep++;
+        window.scrollTo(0, 0);
+    }
+    goToStep(step) {
+        this.checkoutStep = step;
+        window.scrollTo(0, 0);
+    }
+    getPaymentMethodLabel() {
+        switch (this.selectedPaymentMethod) {
+            case 'cod': return 'Cash on Delivery / Pay on Delivery (Cash/Card)';
+            case 'upi': return 'UPI (Scan and Pay)';
+            case 'card': return 'Credit or Debit Card';
+            default: return 'Not Selected';
+        }
+    }
+    getShippingFee() {
+        const subtotal = (this.product?.price || 0) * this.quantity;
+        if (subtotal > 499)
+            return 0;
+        return this.deliverySpeed === 'fast' ? 79 : 40;
+    }
+    getTotal() {
+        const subtotal = (this.product?.price || 0) * this.quantity;
+        const shipping = this.getShippingFee();
+        const codFee = this.selectedPaymentMethod === 'cod' ? 14 : 0;
+        return subtotal + shipping + codFee;
+    }
+    setPaymentMethod(method) {
+        this.selectedPaymentMethod = method;
     }
     placeOrder() {
         if (!this.product?._id || !this.shippingAddress)
@@ -69,6 +116,9 @@ let CheckoutComponent = class CheckoutComponent {
             }
         });
     }
+    toggleAddressEditor() {
+        this.showAddressEditor = !this.showAddressEditor;
+    }
 };
 exports.CheckoutComponent = CheckoutComponent;
 exports.CheckoutComponent = CheckoutComponent = __decorate([
@@ -81,6 +131,7 @@ exports.CheckoutComponent = CheckoutComponent = __decorate([
     __metadata("design:paramtypes", [router_1.ActivatedRoute,
         router_1.Router,
         product_service_1.ProductService,
-        order_service_1.OrderService])
+        order_service_1.OrderService,
+        auth_service_1.AuthService])
 ], CheckoutComponent);
 //# sourceMappingURL=checkout.component.js.map

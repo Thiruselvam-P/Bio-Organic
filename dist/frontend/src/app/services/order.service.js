@@ -33,6 +33,9 @@ let OrderService = class OrderService {
     getSalesSummary() {
         return this.http.get(`${this.apiUrl}/summary`);
     }
+    getSalesReportByDate(date) {
+        return this.http.get(`${this.apiUrl}/report/${date}`);
+    }
 };
 exports.OrderService = OrderService;
 exports.OrderService = OrderService = __decorate([

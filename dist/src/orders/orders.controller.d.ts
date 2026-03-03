@@ -10,5 +10,18 @@ export declare class OrdersController {
         totalOrders: number;
         totalRevenue: number;
     }>;
+    getSalesReport(date: string): Promise<{
+        date: string;
+        totalOrders: number;
+        totalRevenue: number;
+        totalProducts: number;
+        orders: {
+            id: any;
+            product: any;
+            quantity: number;
+            amount: number;
+            status: string;
+        }[];
+    }>;
     updateStatus(id: string, updateOrderStatusDto: UpdateOrderStatusDto): Promise<import("./schemas/order.schema").OrderDocument>;
 }

@@ -32,7 +32,7 @@ let ProductsService = class ProductsService {
             query.productName = { $regex: search, $options: 'i' };
         }
         if (category) {
-            query.category = category;
+            query.category = { $regex: category, $options: 'i' };
         }
         return this.productModel.find(query).exec();
     }

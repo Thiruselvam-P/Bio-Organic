@@ -59,6 +59,37 @@ let OrdersService = class OrdersService {
             totalRevenue,
         };
     }
+    async getSalesByDate(dateStr) {
+        let year, month, day;
+        const [p1, p2, p3] = dateStr.split('-').map(Number);
+        if (p1 > 1000) {
+            [year, month, day] = [p1, p2, p3];
+        }
+        else {
+            [day, month, year] = [p1, p2, p3];
+        }
+        const start = new Date(year, month - 1, day, 0, 0, 0, 0);
+        const end = new Date(year, month - 1, day, 23, 59, 59, 999);
+        const orders = await this.orderModel.find({
+            createdAt: { $gte: start, $lte: end }
+        }).populate('productId').exec();
+        const totalOrders = orders.length;
+        const totalRevenue = orders.reduce((sum, order) => sum + order.totalAmount, 0);
+        const totalProducts = orders.reduce((sum, order) => sum + (order.quantity || 0), 0);
+        return {
+            date: dateStr,
+            totalOrders,
+            totalRevenue,
+            totalProducts,
+            orders: orders.map(o => ({
+                id: o._id,
+                product: o.productId?.productName || 'Deleted Product',
+                quantity: o.quantity,
+                amount: o.totalAmount,
+                status: o.orderStatus
+            }))
+        };
+    }
 };
 exports.OrdersService = OrdersService;
 exports.OrdersService = OrdersService = __decorate([
