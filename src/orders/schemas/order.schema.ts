@@ -7,6 +7,9 @@ export type OrderDocument = Order & Document;
 
 @Schema({ timestamps: true })
 export class Order {
+    @Prop({ unique: true })
+    orderId: string;
+
     @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', required: true })
     userId: Types.ObjectId;
 
@@ -19,10 +22,19 @@ export class Order {
     @Prop({ required: true })
     totalAmount: number;
 
+    @Prop({ default: 0 })
+    gst: number;
+
+    @Prop({ default: 0 })
+    deliveryCharge: number;
+
     @Prop({ default: 'Cash on Delivery' })
     paymentMethod: string;
 
-    @Prop({ default: 'PENDING', enum: ['PENDING', 'CONFIRMED'] })
+    @Prop({ default: 'PENDING', enum: ['PENDING', 'SUCCESS', 'FAILED'] })
+    paymentStatus: string;
+
+    @Prop({ default: 'Placed', enum: ['Placed', 'Processing', 'Shipped', 'Delivered'] })
     orderStatus: string;
 
     @Prop()

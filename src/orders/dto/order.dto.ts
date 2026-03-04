@@ -19,6 +19,10 @@ export class CreateOrderDto {
 
     @IsOptional()
     expectedDeliveryDate?: Date;
+
+    @IsString()
+    @IsOptional()
+    paymentMethod?: string;
 }
 
 export class UpdateOrderStatusDto {

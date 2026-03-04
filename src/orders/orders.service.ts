@@ -14,12 +14,23 @@ export class OrdersService {
 
     async create(userId: string, createOrderDto: CreateOrderDto): Promise<OrderDocument> {
         const product = await this.productsService.findOne(createOrderDto.productId);
-        const totalAmount = product.price * createOrderDto.quantity;
+        const subtotal = product.price * createOrderDto.quantity;
+        const gst = Math.round(subtotal * 0.18);
+        const deliveryCharge = subtotal > 499 ? 0 : 40;
+        const totalAmount = subtotal + gst + deliveryCharge;
+
+        // Generate a random Order ID like ORD_124893
+        const orderId = `ORD_${Math.floor(100000 + Math.random() * 900000)}`;
 
         const createdOrder = new this.orderModel({
             userId,
             ...createOrderDto,
+            orderId,
+            gst,
+            deliveryCharge,
             totalAmount,
+            paymentStatus: createOrderDto.paymentMethod === 'Cash on Delivery' ? 'PENDING' : 'SUCCESS',
+            orderStatus: 'Placed'
         });
         return createdOrder.save();
     }
