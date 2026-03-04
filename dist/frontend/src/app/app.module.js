@@ -30,6 +30,7 @@ const manage_orders_component_1 = require("./admin/manage-orders/manage-orders.c
 const checkout_component_1 = require("./user/checkout/checkout.component");
 const cart_component_1 = require("./user/cart/cart.component");
 const jwt_interceptor_1 = require("./interceptors/jwt.interceptor");
+const about_component_1 = require("./user/about/about.component");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -52,7 +53,8 @@ exports.AppModule = AppModule = __decorate([
             manage_orders_component_1.ManageOrdersComponent,
             checkout_component_1.CheckoutComponent,
             cart_component_1.CartComponent,
-            contact_component_1.ContactComponent
+            contact_component_1.ContactComponent,
+            about_component_1.AboutComponent
         ],
         imports: [
             platform_browser_1.BrowserModule,

@@ -45,6 +45,6 @@ export class AboutComponent {
     { img: 'freshhome3.jpg', title: 'Organic Produce', desc: 'Fresh vegetables & fruits' },
     { img: 'freshhome2.jpg', title: 'Eco Tableware', desc: 'Areca & wooden cutlery' },
     { img: 'freshhome1.jpg', title: 'Seeds & Millets', desc: 'Ancient grains, rediscovered' },
-    { img: 'water cups.jpg', title: 'Green Packaging', desc: 'Paper cups & bowls' },
+    { img: 'paper-cups.jpg', title: 'Green Packaging', desc: 'Paper cups & bowls' },
   ];
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { ProductService } from '../../services/product.service';
 import { CartService } from '../../services/cart.service';
 import { Product } from '../../models/models';
@@ -32,82 +33,62 @@ export class HomeComponent implements OnInit {
   fetchFeaturedProducts() {
     this.loading = true;
 
-    // Fetch Vegetables
-    this.productService.getProducts('', 'Vegetables').subscribe({
-      next: (data) => {
-        this.vegetables = data.slice(0, 4);
-        this.updateMarquee();
-      },
-      error: (err) => console.error('Error fetching vegetables:', err)
-    });
+    // Fetch all needed categories and a general 'all' list in parallel
+    forkJoin({
+      vegetables: this.productService.getProducts('', 'Vegetables'),
+      fruits: this.productService.getProducts('', 'Fruits'),
+      seeds: this.productService.getProducts('', 'Seeds'),
+      millets: this.productService.getProducts('', 'Millets'),
+      spices: this.productService.getProducts('', 'Spices'),
+      rice: this.productService.getProducts('', 'Rice'),
+      all: this.productService.getProducts()
+    }).subscribe({
+      next: (res: any) => {
+        // Assign to specific categories
+        this.vegetables = res.vegetables.slice(0, 4);
+        this.fruits = res.fruits.slice(0, 4);
+        this.seeds = res.seeds.slice(0, 4);
+        this.millets = res.millets.slice(0, 4);
+        this.spices = res.spices.slice(0, 4);
+        this.organicRice = res.rice.slice(0, 4);
 
-    // Fetch Seeds
-    this.productService.getProducts('', 'Seeds').subscribe({
-      next: (data) => {
-        if (data && data.length > 0) {
-          this.seeds = data.slice(0, 4);
-        } else {
-          this.productService.getProducts('', 'Organic').subscribe(orgData => {
-            this.seeds = orgData.slice(0, 4);
-            this.updateMarquee();
-          });
+        // Fallback: If ALL specific produce categories are empty, 
+        // let's fill 'vegetables' with the latest 4 products from 'all' 
+        // so the page doesn't look broken.
+        const totalProduce = this.vegetables.length + this.fruits.length + this.seeds.length +
+          this.millets.length + this.spices.length + this.organicRice.length;
+
+        if (totalProduce === 0 && res.all.length > 0) {
+          this.vegetables = res.all.slice(0, 8); // Just show whatever we have in the first section
         }
-        this.updateMarquee();
-      },
-      error: (err) => console.error('Error fetching seeds:', err)
-    });
 
-    // Fetch Fruits
-    this.productService.getProducts('', 'Fruits').subscribe({
-      next: (data) => {
-        this.fruits = data.slice(0, 4);
-        this.updateMarquee();
-      },
-      error: (err) => console.error('Error fetching fruits:', err)
-    });
+        // Update marquee with specifically Fresh Vegetables and Organic Seeds as requested
+        let marqueeItems = [...(res.vegetables || []), ...(res.seeds || [])];
 
-    // Fetch Millets
-    this.productService.getProducts('', 'Millets').subscribe({
-      next: (data) => {
-        this.millets = data.slice(0, 4);
-        this.updateMarquee();
-      },
-      error: (err) => console.error('Error fetching millets:', err)
-    });
+        // If we have items in these specific categories, use them exclusively
+        if (marqueeItems.length > 0) {
+          const originalItems = [...marqueeItems];
+          // Ensure enough items for a smooth loop
+          while (marqueeItems.length < 8) {
+            marqueeItems = [...marqueeItems, ...originalItems];
+          }
+          this.marqueeProducts = marqueeItems;
+        } else {
+          // If BOTH requested categories are empty, hide the section or fallback gracefully
+          this.marqueeProducts = [];
+        }
 
-    // Fetch Spices
-    this.productService.getProducts('', 'Spices').subscribe({
-      next: (data) => {
-        this.spices = data.slice(0, 4);
-        this.updateMarquee();
-      },
-      error: (err) => console.error('Error fetching spices:', err)
-    });
-
-    // Fetch Organic Rice
-    this.productService.getProducts('', 'Organic Rice').subscribe({
-      next: (data) => {
-        this.organicRice = data.slice(0, 4);
         this.loading = false;
-        this.updateMarquee();
       },
-      error: (err) => {
-        console.error('Error fetching organic rice:', err);
+      error: (err: any) => {
+        console.error('Error fetching featured products:', err);
         this.loading = false;
       }
     });
   }
 
   updateMarquee() {
-    // Combine all products and shuffle or take a subset
-    this.marqueeProducts = [
-      ...this.vegetables,
-      ...this.fruits,
-      ...this.seeds,
-      ...this.millets,
-      ...this.spices,
-      ...this.organicRice
-    ];
+    // Logic moved inside fetchFeaturedProducts for synchronization
   }
 
   addToCart(product: Product) {

@@ -85,46 +85,7 @@
     object-fit: contain;
 }
 
-/* Dropdown Custom MJ */
-.dropdown-mj {
-    position: relative;
-}
 
-.mj-dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    background: white;
-    min-width: 180px;
-    list-style: none;
-    padding: 10px 0;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 1000;
-}
-
-.dropdown-mj:hover .mj-dropdown-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-.mj-dropdown-menu li a {
-    display: block;
-    padding: 8px 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #444;
-}
-
-.mj-dropdown-menu li a:hover {
-    background: #f9fbf4;
-    color: #144d37;
-}
 
 /* Icons Section */
 .header-icons {

@@ -21,6 +21,8 @@ let NavbarComponent = class NavbarComponent {
     cartCount = 0;
     searchTerm = '';
     isScrolled = false;
+    searchOpen = false;
+    searchInputRef;
     offers = [
         'Order Above ₹799 - Get 3 Free Gifts + 10% Extra 🎁',
         'Order Above ₹999 - Get Apron + 10% Extra 🛒',
@@ -43,20 +45,55 @@ let NavbarComponent = class NavbarComponent {
             },
         });
     }
-    logout() {
-        this.authService.logout();
+    toggleSearch() {
+        if (this.searchOpen && this.searchTerm.trim()) {
+            this.search();
+        }
+        else {
+            this.searchOpen = !this.searchOpen;
+            if (this.searchOpen) {
+                setTimeout(() => {
+                    this.searchInputRef?.nativeElement.focus();
+                }, 200);
+            }
+            else {
+                this.searchTerm = '';
+            }
+        }
     }
     search() {
-        if (this.searchTerm.trim()) {
-            this.router.navigate(['/products'], { queryParams: { search: this.searchTerm.trim() } });
+        const term = this.searchTerm.trim();
+        if (term) {
+            this.router.navigate(['/products'], { queryParams: { search: term } });
+            this.searchTerm = '';
+            this.searchOpen = false;
+        }
+    }
+    onDocumentClick(event) {
+        const target = event.target;
+        if (this.searchOpen && !target.closest('.search-wrap')) {
+            this.searchOpen = false;
             this.searchTerm = '';
         }
+    }
+    logout() {
+        this.authService.logout();
     }
     onWindowScroll() {
         this.isScrolled = window.scrollY > 20;
     }
 };
 exports.NavbarComponent = NavbarComponent;
+__decorate([
+    (0, core_1.ViewChild)('searchInput'),
+    __metadata("design:type", core_1.ElementRef)
+], NavbarComponent.prototype, "searchInputRef", void 0);
+__decorate([
+    (0, core_1.HostListener)('document:click', ['$event']),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [MouseEvent]),
+    __metadata("design:returntype", void 0)
+], NavbarComponent.prototype, "onDocumentClick", null);
 __decorate([
     (0, core_1.HostListener)('window:scroll', []),
     __metadata("design:type", Function),

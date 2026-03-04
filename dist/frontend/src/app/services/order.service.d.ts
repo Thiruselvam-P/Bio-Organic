@@ -10,4 +10,5 @@ export declare class OrderService {
     getAllOrders(): Observable<Order[]>;
     updateOrderStatus(id: string, status: string): Observable<Order>;
     getSalesSummary(): Observable<any>;
+    getSalesReportByDate(date: string): Observable<any>;
 }

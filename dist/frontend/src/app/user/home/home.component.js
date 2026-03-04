@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.HomeComponent = void 0;
 const core_1 = require("@angular/core");
+const rxjs_1 = require("rxjs");
 const product_service_1 = require("../../services/product.service");
 const cart_service_1 = require("../../services/cart.service");
 let HomeComponent = class HomeComponent {
@@ -33,70 +34,37 @@ let HomeComponent = class HomeComponent {
     marqueeProducts = [];
     fetchFeaturedProducts() {
         this.loading = true;
-        this.productService.getProducts('', 'Vegetables').subscribe({
-            next: (data) => {
-                this.vegetables = data.slice(0, 4);
-                this.updateMarquee();
-            },
-            error: (err) => console.error('Error fetching vegetables:', err)
-        });
-        this.productService.getProducts('', 'Seeds').subscribe({
-            next: (data) => {
-                if (data && data.length > 0) {
-                    this.seeds = data.slice(0, 4);
+        (0, rxjs_1.forkJoin)({
+            vegetables: this.productService.getProducts('', 'Vegetables'),
+            fruits: this.productService.getProducts('', 'Fruits'),
+            seeds: this.productService.getProducts('', 'Seeds'),
+            millets: this.productService.getProducts('', 'Millets'),
+            spices: this.productService.getProducts('', 'Spices'),
+            rice: this.productService.getProducts('', 'Rice'),
+            all: this.productService.getProducts()
+        }).subscribe({
+            next: (res) => {
+                this.vegetables = res.vegetables.slice(0, 4);
+                this.fruits = res.fruits.slice(0, 4);
+                this.seeds = res.seeds.slice(0, 4);
+                this.millets = res.millets.slice(0, 4);
+                this.spices = res.spices.slice(0, 4);
+                this.organicRice = res.rice.slice(0, 4);
+                const totalProduce = this.vegetables.length + this.fruits.length + this.seeds.length +
+                    this.millets.length + this.spices.length + this.organicRice.length;
+                if (totalProduce === 0 && res.all.length > 0) {
+                    this.vegetables = res.all.slice(0, 8);
                 }
-                else {
-                    this.productService.getProducts('', 'Organic').subscribe(orgData => {
-                        this.seeds = orgData.slice(0, 4);
-                        this.updateMarquee();
-                    });
-                }
-                this.updateMarquee();
-            },
-            error: (err) => console.error('Error fetching seeds:', err)
-        });
-        this.productService.getProducts('', 'Fruits').subscribe({
-            next: (data) => {
-                this.fruits = data.slice(0, 4);
-                this.updateMarquee();
-            },
-            error: (err) => console.error('Error fetching fruits:', err)
-        });
-        this.productService.getProducts('', 'Millets').subscribe({
-            next: (data) => {
-                this.millets = data.slice(0, 4);
-                this.updateMarquee();
-            },
-            error: (err) => console.error('Error fetching millets:', err)
-        });
-        this.productService.getProducts('', 'Spices').subscribe({
-            next: (data) => {
-                this.spices = data.slice(0, 4);
-                this.updateMarquee();
-            },
-            error: (err) => console.error('Error fetching spices:', err)
-        });
-        this.productService.getProducts('', 'Organic Rice').subscribe({
-            next: (data) => {
-                this.organicRice = data.slice(0, 4);
+                this.marqueeProducts = res.all.length > 0 ? res.all.slice(0, 12) : [];
                 this.loading = false;
-                this.updateMarquee();
             },
             error: (err) => {
-                console.error('Error fetching organic rice:', err);
+                console.error('Error fetching featured products:', err);
                 this.loading = false;
             }
         });
     }
     updateMarquee() {
-        this.marqueeProducts = [
-            ...this.vegetables,
-            ...this.fruits,
-            ...this.seeds,
-            ...this.millets,
-            ...this.spices,
-            ...this.organicRice
-        ];
     }
     addToCart(product) {
         this.cartService.addToCart(product);

@@ -44,109 +44,149 @@
 
 <!-- PRODUCT CATEGORIES SECTION -->
 <div class="container my-5">
+
+  <!-- Section Heading -->
   <div class="text-center mb-5">
-    <h2 class="fw-bold" style="color: #144d37;">Our Products</h2>
-    <p class="text-muted">Explore our eco-friendly and sustainable product ranges.</p>
+    <h2 class="fw-bold display-6" style="color: #144d37;">
+      Our Products
+    </h2>
+    <p class="text-muted fs-5">
+      Explore our eco-friendly and sustainable product ranges.
+    </p>
   </div>
 
   <div class="row g-4">
+
+    <!-- Card 1 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Areca'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="freshhome3.jpg" class="card-img-top" alt="Areca Leaf Plates"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Areca'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="freshhome3.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <!-- Gradient Overlay -->
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Areca Leaf Plates</h5>
+
+          <!-- Text -->
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Areca Leaf Plates</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
+    <!-- Card 2 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Birchwood'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="freshhome2.jpg" class="card-img-top" alt="Wooden Cutlery"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Birchwood'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="freshhome2.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Wooden Cutlery</h5>
+
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Wooden Cutlery</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
+    <!-- Card 3 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Paper'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="water cups.jpg" class="card-img-top" alt="Paper Cups & Bowls"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Paper'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="paper-cups.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Paper Cups & Bowls</h5>
+
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Paper Cups & Bowls</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
+    <!-- Card 4 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Bagasse'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="compostablecontainers.jpg" class="card-img-top" alt="Compostable Containers"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Bagasse'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="compostablecontainers.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Compostable Containers</h5>
+
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Compostable Containers</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
+    <!-- Card 5 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Eco'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="packaging.jpg" class="card-img-top" alt="Eco Packaging"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Eco'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="packaging.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Eco Packaging</h5>
+
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Eco Packaging</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
+    <!-- Card 6 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Organic'}" class="text-decoration-none text-dark">
-        <div class="card h-100 border-0 shadow-sm category-card">
-          <div class="category-img-wrapper">
-            <img src="homeessentials.jpg" class="card-img-top" alt="Home Essentials"
-              style="height: 220px; object-fit: cover" />
-            <div class="category-overlay">
-              <span class="view-text">View Product</span>
-            </div>
+      <a routerLink="/products" [queryParams]="{category: 'Organic'}" class="text-decoration-none">
+
+        <div class="position-relative rounded-4 overflow-hidden shadow-sm">
+
+          <img src="homeessentials.jpg" class="w-100" style="height: 260px; object-fit: cover;">
+
+          <div class="position-absolute top-0 start-0 w-100 h-100"
+            style="background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.1));">
           </div>
-          <div class="card-body text-center">
-            <h5 class="fw-semibold">Home Essentials</h5>
+
+          <div class="position-absolute bottom-0 start-0 p-4 text-white">
+            <h5 class="fw-semibold mb-1">Home Essentials</h5>
+            <small class="text-light">View Collection →</small>
           </div>
+
         </div>
       </a>
     </div>
+
   </div>
+
 </div>
 <!-- design -->
 
@@ -214,7 +254,7 @@
     </div>
 
     <!-- TRENDING MARQUEE -->
-    <div class="mb-5" *ngIf="marqueeProducts.length > 5">
+    <div class="mb-5" *ngIf="marqueeProducts.length > 0">
       <h3 class="fw-bold border-start border-4 ps-3 text-uppercase mb-4" style="color:#144d37; border-color:#144d37;">
         Trending Now
       </h3>
@@ -317,7 +357,7 @@
     <div class="social-photo-strip">
 
       <div class="social-photo-item item-lg">
-        <img src="freshhome1.jpg" alt="Eco Garden">
+        <img src="insta-img/insta1.jpg" alt="Eco Garden">
         <div class="photo-overlay">
           <i class="bi bi-heart-fill"></i> 842
           <span class="ms-3"><i class="bi bi-chat-fill"></i> 24</span>
@@ -325,7 +365,7 @@
       </div>
 
       <div class="social-photo-item">
-        <img src="freshhome2.jpg" alt="Sustainability">
+        <img src="insta-img/insta2.jpg" alt="Sustainability">
         <div class="photo-overlay">
           <i class="bi bi-heart-fill"></i> 412
           <span class="ms-3"><i class="bi bi-chat-fill"></i> 12</span>
@@ -333,7 +373,7 @@
       </div>
 
       <div class="social-photo-item">
-        <img src="freshhome3.jpg" alt="Packaging">
+        <img src="insta-img/insta3.jpg" alt="Packaging">
         <div class="photo-overlay">
           <i class="bi bi-heart-fill"></i> 621
           <span class="ms-3"><i class="bi bi-chat-fill"></i> 18</span>
@@ -341,7 +381,7 @@
       </div>
 
       <div class="social-photo-item">
-        <img src="packaging.jpg" alt="Eco Choice">
+        <img src="insta-img/insta4.jpg" alt="Eco Choice">
         <div class="photo-overlay">
           <i class="bi bi-heart-fill"></i> 530
           <span class="ms-3"><i class="bi bi-chat-fill"></i> 15</span>
@@ -361,11 +401,59 @@
     </div>
   </div>
 </section>
-
 <!-- GREEN MOVEMENT -->
-<div class="container my-5 text-center">
-  <h2 class="fw-bold mb-3" style="color: #144d37;">Join the Green Movement</h2>
-  <p class="text-muted mb-4">Make the switch to sustainable alternatives and become a part of the eco-friendly
-    revolution today.</p>
-  <a routerLink="/products" class="btn btn-success px-4 py-3 rounded-pill fw-bold shadow">Explore All Products</a>
+<div class="position-relative d-flex align-items-center justify-content-center text-center" style="
+    background: url('above-footer2.jpg') center/cover no-repeat;
+    min-height: 520px;
+    font-family: 'Poppins', sans-serif;
+  ">
+
+  <!-- Light Overlay (FIXED SIZE) -->
+  <div class="position-absolute top-0 start-0 w-100 h-0" style="background: rgba(255, 255, 255, 0.75);">
+  </div>
+
+  <div class="container position-relative">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <!-- Heading -->
+        <h1 class="fw-semibold mb-4" style="
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            color: #1f2937;
+          ">
+          The Future is Green.
+          <span class="d-block mt-2" style="color: #14532D;">
+            Be Part of It.
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mb-4 mx-auto" style="
+            max-width: 720px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 400;
+            color: #374151;
+          ">
+          Sustainable living isn’t a trend — it’s a responsibility.
+          Explore smarter choices that shape tomorrow.
+        </p>
+
+        <!-- Button -->
+        <a routerLink="/products" class="btn btn-lg px-5 py-3 rounded-pill fw-medium shadow" style="
+            background-color: #14532D;
+            border: none;
+            color: white;
+          ">
+          Explore Products
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
 </div>

@@ -102,32 +102,7 @@
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
 }
 
-/* Vertical Divider for Spacing */
-.v-divider {
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-}
 
-/* Bottom Row */
-.scenic-bottom-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.copyright-text {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-}
-
-.footer-small-logo {
-  max-height: 40px;
-  opacity: 0.6;
-  filter: brightness(0) invert(1);
-  transition: opacity 0.3s;
-}
-
-.footer-small-logo:hover {
-  opacity: 1;
-}
 
 /* Responsive Fixes */
 @media (max-width: 991px) {
@@ -142,9 +117,5 @@
   .v-divider {
     border-left: none;
     padding-left: 0;
-  }
-
-  .ms-lg-4 {
-    margin-left: 0 !important;
   }
 }
