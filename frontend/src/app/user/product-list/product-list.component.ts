@@ -17,6 +17,7 @@ export class ProductListComponent implements OnInit {
   loading = true;
   searchQuery = '';
   categoryFilter = '';
+  selectedImage: string | null = null;
 
   constructor(
     private productService: ProductService,
@@ -51,7 +52,11 @@ export class ProductListComponent implements OnInit {
   }
 
   addToCart(product: Product) {
-    this.cartService.addToCart(product);
+    const confirmAdd = confirm(`Are you sure you want to add "${product.productName}" into cart?`);
+    if (confirmAdd) {
+      this.cartService.addToCart(product);
+      alert('Item added to cart successfully!');
+    }
   }
 
   buyNow(product: Product) {
@@ -60,5 +65,15 @@ export class ProductListComponent implements OnInit {
       return;
     }
     this.router.navigate(['/checkout', product._id]);
+  }
+
+  openModal(imageUrl: string) {
+    this.selectedImage = imageUrl;
+    document.body.style.overflow = 'hidden'; // Prevent scrolling
+  }
+
+  closeModal() {
+    this.selectedImage = null;
+    document.body.style.overflow = 'auto'; // Restore scrolling
   }
 }

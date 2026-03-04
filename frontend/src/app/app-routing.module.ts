@@ -16,6 +16,7 @@ import { CheckoutComponent } from './user/checkout/checkout.component';
 import { CartComponent } from './user/cart/cart.component';
 import { AboutComponent } from './user/about/about.component';
 import { AuthGuard } from './guards/auth.guard';
+import { OrderSuccessComponent } from './user/order-success/order-success.component';
 import { AdminGuard } from './guards/admin.guard';
 
 const routes: Routes = [
@@ -32,7 +33,9 @@ const routes: Routes = [
 
     // User Routes
     { path: 'my-orders', component: MyOrdersComponent, canActivate: [AuthGuard] },
+    { path: 'checkout', component: CheckoutComponent, canActivate: [AuthGuard] },
     { path: 'checkout/:id', component: CheckoutComponent, canActivate: [AuthGuard] },
+    { path: 'order-success', component: OrderSuccessComponent, canActivate: [AuthGuard] },
     { path: 'dashboard', component: HomeComponent, canActivate: [AuthGuard] }, // For consistency
 
     // Admin Routes

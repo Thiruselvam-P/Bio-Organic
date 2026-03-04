@@ -41,6 +41,10 @@ export class CartComponent implements OnInit {
         return this.cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
     }
 
+    onCheckout() {
+        this.router.navigate(['/checkout']);
+    }
+
     goToProducts() {
         this.router.navigate(['/products']);
     }

@@ -42,9 +42,9 @@ export class AboutComponent {
   ];
 
   offerings = [
-    { img: 'freshhome3.jpg', title: 'Organic Produce', desc: 'Fresh vegetables & fruits' },
+    { img: 'freshhome3.jpg', title: 'Kitchenware', desc: 'Eco-friendly essentials' },
     { img: 'freshhome2.jpg', title: 'Eco Tableware', desc: 'Areca & wooden cutlery' },
-    { img: 'freshhome1.jpg', title: 'Seeds & Millets', desc: 'Ancient grains, rediscovered' },
+    { img: 'freshhome1.jpg', title: 'Drinkware & Millets', desc: 'Ancient grains, rediscovered' },
     { img: 'paper-cups.jpg', title: 'Green Packaging', desc: 'Paper cups & bowls' },
   ];
 }

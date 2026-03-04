@@ -24,6 +24,7 @@ import { CartComponent } from './user/cart/cart.component';
 
 import { JwtInterceptor } from './interceptors/jwt.interceptor';
 import { AboutComponent } from './user/about/about.component';
+import { OrderSuccessComponent } from './user/order-success/order-success.component';
 
 @NgModule({
   declarations: [
@@ -44,7 +45,8 @@ import { AboutComponent } from './user/about/about.component';
     CheckoutComponent,
     CartComponent,
     ContactComponent,
-    AboutComponent
+    AboutComponent,
+    OrderSuccessComponent
   ],
   imports: [
     BrowserModule,

@@ -20,12 +20,16 @@ export interface Product {
 
 export interface Order {
     _id?: string;
+    orderId?: string;
     userId: any;
     productId: any;
     quantity: number;
     totalAmount: number;
+    gst?: number;
+    deliveryCharge?: number;
     paymentMethod: string;
-    orderStatus: 'PENDING' | 'CONFIRMED';
+    paymentStatus?: string;
+    orderStatus: string;
     shippingAddress: string;
     couponCode?: string;
     expectedDeliveryDate?: Date;

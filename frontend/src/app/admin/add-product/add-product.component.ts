@@ -27,7 +27,7 @@ export class AddProductComponent implements OnInit {
   ngOnInit() {
     this.productForm = this.fb.group({
       productName: ['', Validators.required],
-      category: ['Vegetables', Validators.required],
+      category: ['Kitchenware', Validators.required],
       description: ['', Validators.required],
       price: [0, [Validators.required, Validators.min(0.01)]],
       availability: [true]

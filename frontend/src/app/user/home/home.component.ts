@@ -12,7 +12,7 @@ import { Product } from '../../models/models';
 })
 export class HomeComponent implements OnInit {
   kitchenware: Product[] = [];
-  seeds: Product[] = [];
+  drinkware: Product[] = [];
   fruits: Product[] = [];
   millets: Product[] = [];
   spices: Product[] = [];
@@ -35,19 +35,19 @@ export class HomeComponent implements OnInit {
 
     // Fetch all needed categories and a general 'all' list in parallel
     forkJoin({
-      kitchenware: this.productService.getProducts('', 'Areca Leaf Plates'),
+      kitchenware: this.productService.getProducts('', 'Kitchenware'),
       fruits: this.productService.getProducts('', 'Fruits'),
-      seeds: this.productService.getProducts('', 'Seeds'),
+      drinkware: this.productService.getProducts('', 'Drinkware'),
       millets: this.productService.getProducts('', 'Millets'),
       spices: this.productService.getProducts('', 'Spices'),
-      rice: this.productService.getProducts('', 'Rice'),
+      rice: this.productService.getProducts('', 'Organic Rice'),
       all: this.productService.getProducts()
     }).subscribe({
       next: (res: any) => {
         // Assign to specific categories
         this.kitchenware = res.kitchenware.slice(0, 4);
         this.fruits = res.fruits.slice(0, 4);
-        this.seeds = res.seeds.slice(0, 4);
+        this.drinkware = res.drinkware.slice(0, 4);
         this.millets = res.millets.slice(0, 4);
         this.spices = res.spices.slice(0, 4);
         this.organicRice = res.rice.slice(0, 4);
@@ -55,15 +55,15 @@ export class HomeComponent implements OnInit {
         // Fallback: If ALL specific produce categories are empty, 
         // let's fill 'kitchenware' with the latest 4 products from 'all' 
         // so the page doesn't look broken.
-        const totalProduce = this.kitchenware.length + this.fruits.length + this.seeds.length +
+        const totalProduce = this.kitchenware.length + this.fruits.length + this.drinkware.length +
           this.millets.length + this.spices.length + this.organicRice.length;
 
         if (totalProduce === 0 && res.all.length > 0) {
           this.kitchenware = res.all.slice(0, 8); // Just show whatever we have in the first section
         }
 
-        // Update marquee with specifically Kitchenware and Organic Seeds as requested
-        let marqueeItems = [...(res.kitchenware || []), ...(res.seeds || [])];
+        // Update marquee with specifically Kitchenware and Drinkware as requested
+        let marqueeItems = [...(res.kitchenware || []), ...(res.drinkware || [])];
 
         // If we have items in these specific categories, use them exclusively
         if (marqueeItems.length > 0) {
@@ -92,6 +92,10 @@ export class HomeComponent implements OnInit {
   }
 
   addToCart(product: Product) {
-    this.cartService.addToCart(product);
+    const confirmAdd = confirm(`Are you sure you want to add "${product.productName}" into cart?`);
+    if (confirmAdd) {
+      this.cartService.addToCart(product);
+      alert('Item added to cart successfully!');
+    }
   }
 }

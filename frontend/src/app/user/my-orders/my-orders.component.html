@@ -38,14 +38,24 @@
                     {{ order.productId?.productName || 'Product Title' }}
                   </h5>
                   <p class="text-muted small mb-0">
-                    Order ID: {{ order._id }} | Date:
+                    Order ID: <span class="text-success fw-bold">{{ order.orderId || order._id }}</span> | Date:
                     {{ order.createdAt | date: 'mediumDate' }}
                   </p>
                 </div>
-                <span class="badge" [ngClass]="{
-                    'bg-warning text-dark': order.orderStatus === 'PENDING',
-                    'bg-success': order.orderStatus === 'CONFIRMED',
-                  }">{{ order.orderStatus }}</span>
+                <div class="d-flex flex-column align-items-end gap-1">
+                  <span class="badge" [ngClass]="{
+                      'bg-info': order.orderStatus === 'Placed',
+                      'bg-warning text-dark': order.orderStatus === 'Processing',
+                      'bg-primary': order.orderStatus === 'Shipped',
+                      'bg-success': order.orderStatus === 'Delivered',
+                      'bg-secondary': !order.orderStatus
+                    }">{{ order.orderStatus || 'Pending' }}</span>
+                  <span class="badge rounded-pill" [ngClass]="{
+                    'bg-success-subtle text-success border border-success': order.paymentStatus === 'SUCCESS',
+                    'bg-danger-subtle text-danger border border-danger': order.paymentStatus === 'FAILED',
+                    'bg-warning-subtle text-warning-emphasis border border-warning': order.paymentStatus === 'PENDING'
+                  }" style="font-size: 0.65rem;">{{ order.paymentStatus || 'UNPAID' }}</span>
+                </div>
               </div>
               <hr class="my-3 opacity-10" />
               <div class="d-flex justify-content-between align-items-center">

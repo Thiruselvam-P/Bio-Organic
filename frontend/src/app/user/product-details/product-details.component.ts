@@ -60,7 +60,10 @@ export class ProductDetailsComponent implements OnInit {
 
   addToCart() {
     if (!this.product) return;
-    this.cartService.addToCart(this.product, this.quantity);
-    this.successMsg = 'Product added to cart!';
+    const confirmAdd = confirm(`Are you sure you want to add "${this.product.productName}" into cart?`);
+    if (confirmAdd) {
+      this.cartService.addToCart(this.product, this.quantity);
+      alert('Item added to cart successfully!');
+    }
   }
 }

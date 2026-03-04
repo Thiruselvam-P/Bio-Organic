@@ -59,7 +59,7 @@
 
     <!-- Card 1 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Areca'}" class="text-decoration-none">
+      <a routerLink="/products" [queryParams]="{category: 'Areca Plate'}" class="text-decoration-none">
 
         <div class="position-relative rounded-4 overflow-hidden shadow-sm">
 
@@ -103,7 +103,7 @@
 
     <!-- Card 3 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Paper'}" class="text-decoration-none">
+      <a routerLink="/products" [queryParams]="{category: 'Paper Products'}" class="text-decoration-none">
 
         <div class="position-relative rounded-4 overflow-hidden shadow-sm">
 
@@ -166,7 +166,7 @@
 
     <!-- Card 6 -->
     <div class="col-md-4">
-      <a routerLink="/products" [queryParams]="{category: 'Organic'}" class="text-decoration-none">
+      <a routerLink="/products" [queryParams]="{category: 'Eco Friendly'}" class="text-decoration-none">
 
         <div class="position-relative rounded-4 overflow-hidden shadow-sm">
 
@@ -256,7 +256,7 @@
     <!-- TRENDING MARQUEE -->
     <div class="mb-5" *ngIf="marqueeProducts.length > 0">
       <h3 class="fw-bold border-start border-4 ps-3 text-uppercase mb-4" style="color:#144d37; border-color:#144d37;">
-        Trending Now
+        Popular Picks
       </h3>
       <div class="marquee-wrapper">
         <div class="marquee-content">
@@ -291,8 +291,8 @@
 
     <!-- PRODUCT SECTIONS LOOP -->
     <ng-container *ngFor="let category of [
-    { title: 'Fresh Vegetables', items: vegetables, query: 'Vegetables', fallback: 'https://images.unsplash.com/photo-1566385101042-1a0aa0c1236c?auto=format&fit=crop&q=80&w=600' },
-    { title: 'Organic Seeds', items: seeds, query: 'Seeds', fallback: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=600' },
+    { title: 'Kitchenware', items: kitchenware, query: 'Kitchenware', fallback: 'https://images.unsplash.com/photo-1566385101042-1a0aa0c1236c?auto=format&fit=crop&q=80&w=600' },
+    { title: 'Drinkware', items: drinkware, query: 'Drinkware', fallback: 'https://images.unsplash.com/photo-1514218953589-2d7d37efd2dd?auto=format&fit=crop&q=80&w=600' },
     { title: 'Seasonal Fruits', items: fruits, query: 'Fruits', fallback: 'https://images.unsplash.com/photo-1610832958506-aa56338406cd?auto=format&fit=crop&q=80&w=600' },
     { title: 'Organic Millets', items: millets, query: 'Millets', fallback: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=600' },
     { title: 'Aromatic Spices', items: spices, query: 'Spices', fallback: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=80&w=600' },
@@ -300,7 +300,8 @@
   ]">
       <div class="mb-5" *ngIf="category.items.length > 0">
         <div class="d-flex justify-content-between align-items-center mb-4">
-          <h3 class="fw-bold border-start border-4 ps-3" style="color:#144d37; border-color:#144d37;">{{ category.title
+          <h3 class="fw-bold border-start border-4 ps-3 text-uppercase" style="color:#144d37; border-color:#144d37;">{{
+            category.title
             }}</h3>
           <a routerLink="/products" [queryParams]="{category: category.query}" class="btn btn-sm rounded-pill"
             style="color: #144d37; border-color: #144d37;">View All</a>

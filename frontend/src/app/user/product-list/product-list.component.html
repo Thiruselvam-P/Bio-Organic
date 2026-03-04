@@ -23,13 +23,13 @@
               <option value="Birchwood">Birchwood</option>
               <option value="Paper Products">Paper Products</option>
               <option value="Bags and Pouches">Bags and Pouches</option>
-              <option value="Vegetables">Vegetables</option>
+              <option value="Kitchenware">Kitchenware</option>
               <option value="Fruits">Fruits</option>
-              <option value="Organic">Organic</option>
+              <option value="Drinkware">Drinkware</option>
               <option value="Millets">Millets</option>
               <option value="Spices">Spices</option>
               <option value="Organic Rice">Organic Rice</option>
-              <option value="Eco">Eco Friendly</option>
+              <option value="Eco Friendly">Eco Friendly</option>
             </select>
           </div>
         </div>
@@ -54,11 +54,14 @@
         <div class="position-relative">
           @if (p.imageUrl) {
           <img [src]="'http://localhost:3000/uploads/' + p.imageUrl" class="card-img-top rounded-top-4"
-            alt="{{ p.productName }}" style="height: 180px; object-fit: cover" />
+            alt="{{ p.productName }}" style="height: 180px; object-fit: cover; cursor: zoom-in;"
+            (click)="openModal('http://localhost:3000/uploads/' + p.imageUrl)" />
           } @else {
           <img
             src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-            class="card-img-top rounded-top-4" alt="{{ p.productName }}" style="height: 180px; object-fit: cover" />
+            class="card-img-top rounded-top-4" alt="{{ p.productName }}"
+            style="height: 180px; object-fit: cover; cursor: zoom-in;"
+            (click)="openModal('https://images.unsplash.com/photo-1610348725531-843dff563e2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')" />
           }
           <span class="badge bg-success position-absolute top-0 start-0 m-3 shadow-sm">{{ p.category }}</span>
         </div>
@@ -106,5 +109,15 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- IMAGE MODAL OVERLAY -->
+<div class="image-modal-overlay" *ngIf="selectedImage" (click)="closeModal()">
+  <div class="modal-content-wrap" (click)="$event.stopPropagation()">
+    <button class="modal-close-btn" (click)="closeModal()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <img [src]="selectedImage" class="full-page-img" alt="Product Full View">
   </div>
 </div>
