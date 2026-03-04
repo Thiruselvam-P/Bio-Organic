@@ -11,7 +11,7 @@ import { Product } from '../../models/models';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
-  vegetables: Product[] = [];
+  kitchenware: Product[] = [];
   seeds: Product[] = [];
   fruits: Product[] = [];
   millets: Product[] = [];
@@ -35,7 +35,7 @@ export class HomeComponent implements OnInit {
 
     // Fetch all needed categories and a general 'all' list in parallel
     forkJoin({
-      vegetables: this.productService.getProducts('', 'Vegetables'),
+      kitchenware: this.productService.getProducts('', 'Areca Leaf Plates'),
       fruits: this.productService.getProducts('', 'Fruits'),
       seeds: this.productService.getProducts('', 'Seeds'),
       millets: this.productService.getProducts('', 'Millets'),
@@ -45,7 +45,7 @@ export class HomeComponent implements OnInit {
     }).subscribe({
       next: (res: any) => {
         // Assign to specific categories
-        this.vegetables = res.vegetables.slice(0, 4);
+        this.kitchenware = res.kitchenware.slice(0, 4);
         this.fruits = res.fruits.slice(0, 4);
         this.seeds = res.seeds.slice(0, 4);
         this.millets = res.millets.slice(0, 4);
@@ -53,17 +53,17 @@ export class HomeComponent implements OnInit {
         this.organicRice = res.rice.slice(0, 4);
 
         // Fallback: If ALL specific produce categories are empty, 
-        // let's fill 'vegetables' with the latest 4 products from 'all' 
+        // let's fill 'kitchenware' with the latest 4 products from 'all' 
         // so the page doesn't look broken.
-        const totalProduce = this.vegetables.length + this.fruits.length + this.seeds.length +
+        const totalProduce = this.kitchenware.length + this.fruits.length + this.seeds.length +
           this.millets.length + this.spices.length + this.organicRice.length;
 
         if (totalProduce === 0 && res.all.length > 0) {
-          this.vegetables = res.all.slice(0, 8); // Just show whatever we have in the first section
+          this.kitchenware = res.all.slice(0, 8); // Just show whatever we have in the first section
         }
 
-        // Update marquee with specifically Fresh Vegetables and Organic Seeds as requested
-        let marqueeItems = [...(res.vegetables || []), ...(res.seeds || [])];
+        // Update marquee with specifically Kitchenware and Organic Seeds as requested
+        let marqueeItems = [...(res.kitchenware || []), ...(res.seeds || [])];
 
         // If we have items in these specific categories, use them exclusively
         if (marqueeItems.length > 0) {
